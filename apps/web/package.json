@@ -1,0 +1,24 @@
+{
+  "name": "@finance-chatbot/web",
+  "private": true,
+  "version": "0.1.0",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint .",
+    "typecheck": "tsc --project tsconfig.json"
+  },
+  "dependencies": {
+    "@finance-chatbot/auth": "file:../../packages/auth",
+    "@finance-chatbot/domain": "file:../../packages/domain",
+    "@finance-chatbot/mcp": "file:../../packages/mcp",
+    "@finance-chatbot/orchestration": "file:../../packages/orchestration",
+    "@finance-chatbot/persistence": "file:../../packages/persistence",
+    "@finance-chatbot/validation": "file:../../packages/validation",
+    "next": "^15.3.0",
+    "next-auth": "^4.24.13",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0"
+  }
+}

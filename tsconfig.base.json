@@ -1,0 +1,30 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "types": ["node"],
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "jsx": "preserve",
+    "strict": true,
+    "allowJs": false,
+    "noEmit": true,
+    "skipLibCheck": true,
+    "ignoreDeprecations": "5.0",
+    "resolveJsonModule": true,
+    "esModuleInterop": true,
+    "forceConsistentCasingInFileNames": true,
+    "verbatimModuleSyntax": true,
+    "noUncheckedIndexedAccess": true,
+    "exactOptionalPropertyTypes": true,
+    "baseUrl": ".",
+    "paths": {
+      "@finance-chatbot/auth": ["packages/auth/src/index.ts"],
+      "@finance-chatbot/domain": ["packages/domain/src/index.ts"],
+      "@finance-chatbot/mcp": ["packages/mcp/src/index.ts"],
+      "@finance-chatbot/orchestration": ["packages/orchestration/src/index.ts"],
+      "@finance-chatbot/persistence": ["packages/persistence/src/index.ts"],
+      "@finance-chatbot/validation": ["packages/validation/src/index.ts"]
+    }
+  }
+}

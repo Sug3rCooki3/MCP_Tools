@@ -4,7 +4,7 @@
 
 This repository is a planning and documentation workspace for an AI-assisted software project. Its purpose is to define a disciplined, spec-driven way to design, scope, and review a future finance-focused chatbot system before implementation begins.
 
-The repository is not yet an application codebase. At this stage, it is primarily a documentation foundation for turning product ideas into verifiable engineering artifacts.
+The repository now includes the Sprint 0 scaffold, the Sprint 1 authentication and authorization baseline, and the Sprint 2 protected chat interface. It is still planning-led, but it also contains the first working application boundaries for turning product ideas into verifiable engineering artifacts.
 
 ## What This Repository Is
 
@@ -48,24 +48,62 @@ The current repository already contains sprint artifacts under `docs/_specs/` th
 
 ## Development and Verification
 
-This repository does not currently include an application scaffold, package manifest, or runnable project scripts.
+This repository now includes a workspace-based application scaffold.
 
-That means:
+Current setup commands:
 
-- there is no current `npm install` step to run
-- there are no current `npm run` development, lint, test, or build commands to document
-- verification is currently documentation-focused and based on manual QA against the repository state
+- `npm install`
+- `npm run auth:hash-password -- <password>`
+- `npm run dev`
+- `npm run lint`
+- `npm run typecheck`
+- `npm run build`
+- `npm run format:check`
 
-When application code and project scripts are added later, this README should be updated so the setup and verification guidance reflects the real execution model.
+Current verification includes a working credentials-based login flow, a protected interactive chat workspace, and a protected API example. The workspace includes linting, formatting, type-checking, and a build step, but feature-level automated tests will be added in later sprints.
+
+Environment setup starts from `.env.example`.
+
+For Sprint 1, the auth flow expects:
+
+- `AUTH_SECRET` for session signing
+- `AUTH_DEMO_EMAIL` and `AUTH_DEMO_PASSWORD_HASH` for the demo credentials login
+- optional `AUTH_DEMO_NAME`, `AUTH_DEMO_FINANCE_OWNER_ID`, and `AUTH_DEMO_ROLES` values to shape the trusted application session
+
+The protected route is available at `/chat` and now renders the Sprint 2 chat workspace with a hero section, conversation timeline, quick prompts, loading feedback, and visible tool-backed response markers. The protected API example remains available at `/api/protected/mcp-context` after sign-in.
+
+## Architecture Baseline
+
+The Sprint 0 scaffold establishes the following code boundaries:
+
+- `apps/web`: Next.js application shell and UI entry point
+- `packages/auth`: authentication and session boundary types
+- `packages/orchestration`: GPT orchestration boundary
+- `packages/mcp`: MCP tool-layer boundary
+- `packages/domain`: deterministic finance domain boundary
+- `packages/persistence`: persistence-layer boundary
+- `packages/validation`: shared runtime validation foundation
+
+These packages are still intentionally lightweight, but they now include real auth/authz primitives, session-aware chat UI behavior, and MCP policy metadata that the protected workspace uses to distinguish tool-backed output from general assistant guidance.
 
 ## Current Repository Structure
 
-The repository is currently minimal and documentation-centered:
+The repository now includes both planning artifacts and an initial implementation scaffold:
 
 ```text
+apps/
+  web/
+packages/
+  auth/
+  domain/
+  mcp/
+  orchestration/
+  persistence/
+  validation/
 docs/
   AI_letter/
     letter.md
+    letterGraph.md
   _specs/
     documentation-foundation/
       sprints/
@@ -74,15 +112,26 @@ docs/
         sprint-2-example-spec-workflow-guide.md
         sprint-3-documentation-placement-rules.md
         sprint-4-documentation-qa-rules.md
+    finance-chatbot-mvp/
+      sprints/
+        sprint-0-project-foundation-and-architecture.md
+        sprint-1-authentication-and-authorization.md
+        sprint-2-chat-interface.md
+        sprint-3-gpt-api-orchestration-layer.md
+        sprint-4-mcp-server-and-tool-layer.md
+        sprint-5-financial-calculation-engine.md
+        sprint-6-financial-data-model-and-storage.md
+        sprint-7-visualization-support.md
+        sprint-8-testing-strategy-and-quality-assurance.md
+        sprint-9-cli-export-utility.md
 ```
 
 ## What Comes Next
 
-The next stage for this repository is to keep building out the documentation system so it can support implementation work with less ambiguity. That includes:
+The next stage for this repository is to build feature-level implementation on top of the current Sprint 2 chat baseline. That includes:
 
-- durable specification artifacts
-- clearer documentation ownership rules
-- more explicit QA standards
-- eventual transition from planning artifacts to implementation artifacts
+- orchestration and MCP tool contracts
+- persistence and deterministic finance logic
+- feature-level testing and CI quality gates
 
-Until then, this repository should be treated as a source of planning intent and documentation structure rather than a finished software project.
+This repository should still be treated as an early-stage project foundation rather than a finished software product, but it now has a concrete workspace structure that later sprints can build on directly.
